@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card wide-card">
+    <h2>Daftar Mahasiswa Baru Terdaftar</h2>
+    
+    {% if not mahasiswa_list %}
+        <p class="no-data">Belum ada mahasiswa yang terdaftar.</p>
+    {% else %}
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Lengkap</th>
+                        <th>NIM</th>
+                        <th>Email</th>
+                        <th>Jurusan</th>
+                        <th>Jenis Kelamin</th>
+                        <th>Hobi</th>
+                        <th>Alamat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for mhs in mahasiswa_list %}
+                    <tr>
+                        <td><strong>{{ mhs.nama }}</strong></td>
+                        <td><code class="nim-badge">{{ mhs.nim }}</code></td>
+                        <td>{{ mhs.email }}</td>
+                        <td>{{ mhs.jurusan }}</td>
+                        <td>{{ mhs.jenis_kelamin }}</td>
+                        <td>{{ mhs.hobi }}</td>
+                        <td>{{ mhs.alamat }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% endif %}
+
+    <div class="navigation-link back-link">
+        <a href="{{ url_for('register') }}">← Kembali ke Form Registrasi</a>
+    </div>
+</div>
+{% endblock %}

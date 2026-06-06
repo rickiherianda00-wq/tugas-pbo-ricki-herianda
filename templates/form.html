@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card">
+    <h2>Form Registrasi Mahasiswa Baru</h2>
+    <form action="{{ url_for('register') }}" method="POST">
+        
+        <div class="form-group">
+            <label for="nama">Nama Lengkap :</label>
+            <input type="text" id="nama" name="nama" value="{{ old_data.nama if old_data.nama else '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="nim">NIM :</label>
+            <input type="text" id="nim" name="nim" value="{{ old_data.nim if old_data.nim else '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email :</label>
+            <input type="text" id="email" name="email" value="{{ old_data.email if old_data.email else '' }}">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password :</label>
+            <input type="password" id="password" name="password">
+        </div>
+
+        <div class="form-group">
+            <label for="jurusan">Jurusan :</label>
+            <select id="jurusan" name="jurusan">
+                <option value="">-- Pilih Jurusan --</option>
+                <option value="Informatika" {% if old_data.jurusan == 'Informatika' %}selected{% endif %}>Informatika</option>
+                <option value="Sistem Informasi" {% if old_data.jurusan == 'Sistem Informasi' %}selected{% endif %}>Ilmu Komputer</option>
+                <option value="Teknologi Informasi" {% if old_data.jurusan == 'Teknologi Informasi' %}selected{% endif %}>Teknologi Informasi</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Jenis Kelamin :</label>
+            <div class="radio-group">
+                <label><input type="radio" name="jenis_kelamin" value="Laki-laki" {% if old_data.jenis_kelamin == 'Laki-laki' %}checked{% endif %}> Laki-laki</label>
+                <label><input type="radio" name="jenis_kelamin" value="Perempuan" {% if old_data.jenis_kelamin == 'Perempuan' %}checked{% endif %}> Perempuan</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Hobi :</label>
+            <div class="checkbox-group">
+                <label>
+                    <input type="checkbox" name="hobi" value="Membaca" 
+                    {% if old_data.getlist and 'Membaca' in old_data.getlist('hobi') %}checked{% endif %}> Membaca
+                </label>
+                <label>
+                    <input type="checkbox" name="hobi" value="Olahraga" 
+                    {% if old_data.getlist and 'Olahraga' in old_data.getlist('hobi') %}checked{% endif %}> Olahraga
+                </label>
+                <label>
+                    <input type="checkbox" name="hobi" value="Musik" 
+                    {% if old_data.getlist and 'Musik' in old_data.getlist('hobi') %}checked{% endif %}> Musik
+                </label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="alamat">Alamat :</label>
+            <textarea id="alamat" name="alamat" rows="4">{{ old_data.alamat if old_data.alamat else '' }}</textarea>
+        </div>
+
+        <button type="submit" class="btn-submit">Daftar</button>
+    </form>
+    <div class="navigation-link">
+        <a href="{{ url_for('hasil') }}">Lihat Daftar Mahasiswa Terdaftar →</a>
+    </div>
+</div>
+{% endblock %}
